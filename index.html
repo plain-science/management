@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>플레인사이언스 학부모방</title>
+    <style>
+        /* 기본 스타일 */
+        :root {
+            --primary-color: #0047AB; /* 과학 학원 느낌의 짙은 블루 */
+            --secondary-color: #007FFF; /* 강조용 스카이 블루 */
+            --bg-color: #F0F8FF; /* 아주 연한 블루 배경 */
+            --text-color: #333;
+            --white: #fff;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            -webkit-user-select: none; /* 성적 유출 방지 캡처 제한 시도 */
+        }
+
+        /* 헤더 */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* 메인 컨텐츠 */
+        main {
+            padding: 20px;
+            padding-bottom: 80px; /* 푸터 공간 */
+        }
+
+        /* 환영 섹션 */
+        .welcome-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .welcome-card .icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        /* 핵심 메뉴 버튼 섹션 */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .menu-item:active {
+            transform: scale(0.95);
+        }
+
+        .menu-item .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        /* 공지사항 섹션 */
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .notice-list {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .notice-item {
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* 핀번호 입력 모달 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .pin-input {
+            width: 80%;
+            font-size: 2rem;
+            text-align: center;
+            letter-spacing: 1rem;
+            margin: 20px 0;
+            padding: 10px;
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* 성적 결과 화면 */
+        #report-screen {
+            display: none;
+        }
+
+        .report-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .subject-score {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .youtube-link {
+            display: block;
+            background-color: #ff0000;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        /* 푸터 */
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: var(--white);
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+        }
+
+        .footer-btn {
+            background-color: #2DB400; /* 네이버 green */
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        플레인사이언스 학부모 전용
+    </header>
+
+    <!-- 메인 화면 -->
+    <main id="main-screen">
+        <div class="welcome-card">
+            <div class="icon">🔬</div>
+            <h3>플레인사이언스 가가방에 오신 것을 환영합니다!</h3>
+            <p>우리 아이의 과학 성장을 함께 확인하세요.</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item" onclick="alert('준비중입니다.')">
+                <div class="icon">📅</div>
+                <div>수업일정/<br>숙제표</div>
+            </div>
+            <div class="menu-item" onclick="openPinModal()">
+                <div class="icon">📊</div>
+                <div>성적관리/<br>실험결과</div>
+            </div>
+            <div class="menu-item" onclick="alert('준비중입니다.')">
+                <div class="icon">📚</div>
+                <div>커리큘럼<br>안내</div>
+            </div>
+            <div class="menu-item" onclick="alert('준비중입니다.')">
+                <div class="icon">🧪</div>
+                <div>실험 영상<br>갤러리</div>
+            </div>
+        </div>
+
+        <div class="section-title"><span>📌</span> 공지사항</div>
+        <div class="notice-list">
+            <div class="notice-item">
+                <span>[필독] 여름방학 특강 일정 안내</span>
+                <span style="color: #888;">07.15</span>
+            </div>
+            <div class="notice-item">
+                <span>이번 주 실험 준비물 공지 (물리)</span>
+                <span style="color: #888;">07.12</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- 성적 조회 화면 (PIN 입력 성공 시 표시) -->
+    <main id="report-screen">
+        <div class="section-title">
+            <button onclick="closeReport()" style="background: none; border: none; font-size: 1.5rem; color: var(--primary-color); margin-right: 10px; cursor: pointer;">←</button>
+            김철수 학생 성적표
+        </div>
+        
+        <div class="report-card">
+            <h4>📊 이번 주 성적 (7월 2주차)</h4>
+            <div class="subject-score"><span>물리 (역학)</span> <span>95점</span></div>
+            <div class="subject-score"><span>화학 (원소)</span> <span>88점</span></div>
+            <div class="subject-score"><span>실험 참여도</span> <span>A+</span></div>
+        </div>
+
+        <div class="report-card">
+            <h4>✏️ 선생님 피드백</h4>
+            <p>물리 파트의 개념 이해가 매우 뛰어납니다. 실험에서 가설 설정 능력이 향상되었습니다. 복습에 조금 더 집중하면 좋겠습니다.</p>
+        </div>
+
+        <div class="report-card">
+            <h4>📹 실험 영상 피드백</h4>
+            <p>선생님의 1:1 맞춤 피드백 영상을 확인하세요.</p>
+            <a href="https://www.youtube.com/watch?v=비공개영상링크" class="youtube-link" target="_blank">📺 유튜브에서 보기</a>
+        </div>
+    </main>
+
+    <!-- 핀번호 입력 모달 -->
+    <div id="pin-modal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 학생 비밀번호</h3>
+            <p>학생 비밀번호 4자리를 입력하세요.</p>
+            <input type="password" id="pin-input" class="pin-input" maxlength="4" inputmode="numeric">
+            <button class="btn" onclick="checkPin()">확인</button>
+            <button class="btn" style="background-color: #ccc; margin-top: 10px;" onclick="closePinModal()">취소</button>
+        </div>
+    </div>
+
+    <footer>
+        <button class="footer-btn" onclick="alert('준비중입니다.')">💬 카카오톡 상담하기</button>
+    </footer>
+
+    <script>
+        const mainScreen = document.getElementById('main-screen');
+        const reportScreen = document.getElementById('report-screen');
+        const pinModal = document.getElementById('pin-modal');
+        const pinInput = document.getElementById('pin-input');
+
+        // 테스트용 핀번호 (0000)
+        const CORRECT_PIN = "0000";
+
+        // 모달 열기/닫기
+        function openPinModal() {
+            pinModal.style.display = 'flex';
+            pinInput.focus();
+        }
+
+        function closePinModal() {
+            pinModal.style.display = 'none';
+            pinInput.value = '';
+        }
+
+        // 핀번호 확인
+        function checkPin() {
+            if (pinInput.value === CORRECT_PIN) {
+                alert('인증되었습니다.');
+                closePinModal();
+                showReport();
+            } else {
+                alert('비밀번호가 맞지 않습니다.');
+                pinInput.value = '';
+            }
+        }
+
+        // 성적 화면 표시
+        function showReport() {
+            mainScreen.style.display = 'none';
+            reportScreen.style.display = 'block';
+        }
+
+        // 성적 화면 닫기
+        function closeReport() {
+            mainScreen.style.display = 'block';
+            reportScreen.style.display = 'none';
+        }
+
+    </script>
+</body>
+</html>
